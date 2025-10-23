@@ -12,9 +12,11 @@
 
 <a href="/patient/appointment/create"><button>Create Appointment</button></a>
 <a href="/patient/appointment/cancel"><button>Cancel Appointment</button></a>
+<a href="/patient/history"><button>Patient History</button></a>
 <a href="/patient/logout"><button>Logout</button></a>
+
 <h3>Completed Appointments</h3>
-<table>
+<table border="1">
     <thead>
     <tr>
         <th>Date</th>
@@ -29,11 +31,11 @@
         <td th:text="${appt.timeSlot}"></td>
         <td th:text="${appt.doctor.name}"></td>
         <td>
-            <a th:if="${#lists.size(appt.prescription) > 0}"
+            <a th:if="${appt.prescription != null}"
                th:href="@{'/patient/prescription/view/' + ${appt.id}}">
                 View Prescription
             </a>
-            <span th:if="${#lists.size(appt.prescription) == 0}">Not Ready</span>
+            <span th:if="${appt.prescription == null}">Not Ready</span>
         </td>
     </tr>
     </tbody>
@@ -41,23 +43,33 @@
 
 <h3>Upcoming Appointments</h3>
 <table border="1">
+    <thead>
     <tr>
-        <th>Date</th><th>Time</th><th>Doctor</th><th>Status</th><th>Prescription</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Doctor</th>
+        <th>Status</th>
+        <th>Prescription</th>
     </tr>
-    <tr th:each="appt : ${appointments}">
+    </thead>
+    <tbody>
+    <!-- Loop over upcomingAppointments instead of appointments -->
+    <tr th:each="appt : ${upcomingAppointments}">
         <td th:text="${appt.date}"></td>
         <td th:text="${appt.timeSlot}"></td>
         <td th:text="${appt.doctor.name}"></td>
         <td th:text="${appt.status}"></td>
         <td>
+            <!-- Prescription link only if appointment is APPROVED and prescription exists -->
             <span th:if="${appt.status != 'APPROVED'}">Not Ready</span>
             <a th:if="${appt.status == 'APPROVED' and appt.prescription != null}"
                th:href="@{'/patient/prescription/view/' + ${appt.id}}">
                 View
             </a>
         </td>
-
     </tr>
+    </tbody>
 </table>
+
 </body>
 </html>

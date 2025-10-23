@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Patient History</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<h2>Patient History</h2>
+
+<canvas id="sugarChart" width="600" height="400"></canvas>
+<canvas id="bpChart" width="600" height="400"></canvas>
+
+<script th:inline="javascript">
+    /* Sugar Chart */
+    var dates = [[${dates}]];
+    var sugarBefore = [[${sugarBefore}]];
+    var sugarAfter = [[${sugarAfter}]];
+
+    var ctx = document.getElementById('sugarChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: dates,
+            datasets: [
+                {
+                    label: 'Sugar Before Food',
+                    data: sugarBefore,
+                    borderColor: 'blue',
+                    fill: false
+                },
+                {
+                    label: 'Sugar After Food',
+                    data: sugarAfter,
+                    borderColor: 'red',
+                    fill: false
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            title: { display: true, text: 'Sugar Levels Over Time' },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+
+    /* BP Chart */
+    var bpLower = [[${bpLower}]];
+    var bpHigher = [[${bpHigher}]];
+
+    var ctx2 = document.getElementById('bpChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'line',
+        data: {
+            labels: dates,
+            datasets: [
+                {
+                    label: 'Lower BP',
+                    data: bpLower,
+                    borderColor: 'green',
+                    fill: false
+                },
+                {
+                    label: 'Higher BP',
+                    data: bpHigher,
+                    borderColor: 'orange',
+                    fill: false
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            title: { display: true, text: 'Blood Pressure Over Time' },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>
+</body>
+</html>

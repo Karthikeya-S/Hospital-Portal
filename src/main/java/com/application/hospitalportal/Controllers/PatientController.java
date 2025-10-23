@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -34,10 +35,14 @@ public class PatientController {
         Patient patient = (Patient) session.getAttribute("patient");
         if (patient == null) return "redirect:/patient/login";
 
-        // Upcoming appointments (status PENDING or APPROVED)
-        List<Appointment> upcomingAppointments = appointmentRepository.findByPatientAndStatus(patient, "APPROVED");
+        List<String> upcomingStatuses = List.of("PENDING", "APPROVED");
+        List<Appointment> upcomingAppointments = appointmentRepository.findByPatientAndStatusIn(patient, upcomingStatuses);
+        System.out.println("Upcoming appointments for patient: ");
+        upcomingAppointments.forEach(a -> System.out.println(a.getDate() + " " + a.getStatus()));
         // Completed appointments
         List<Appointment> completedAppointments = appointmentRepository.findByPatientAndStatus(patient, "COMPLETED");
+        System.out.println("Completed appointments for patient: ");
+        completedAppointments.forEach(a -> System.out.println(a.getDate() + " " + a.getStatus()));
 
         model.addAttribute("patient", patient);
         model.addAttribute("upcomingAppointments", upcomingAppointments);
@@ -163,6 +168,54 @@ public class PatientController {
         return "prescription_view";
     }
 
+    // -------------------- PATIENT HISTORY --------------------
+    @GetMapping("/history")
+    public String patientHistory(HttpSession session, Model model) {
+        Patient patient = (Patient) session.getAttribute("patient");
+        if (patient == null) return "redirect:/patient/login";
+
+        // Fetch completed appointments
+        List<Appointment> completedAppointments = appointmentRepository.findByPatientAndStatus(patient, "COMPLETED");
+
+        // Collect data for chart
+        List<String> dates = new ArrayList<>();
+        List<Double> sugarBefore = new ArrayList<>();
+        List<Double> sugarAfter = new ArrayList<>();
+        List<Double> bpLower = new ArrayList<>();
+        List<Double> bpHigher = new ArrayList<>();
+
+        for (Appointment appt : completedAppointments) {
+            Optional<Prescription> prescriptionOpt = prescriptionRepository.findByAppointment(appt);
+            if (prescriptionOpt.isPresent()) {
+                Prescription p = prescriptionOpt.get();
+                dates.add(appt.getDate().toString());
+
+                try {
+                    sugarBefore.add(Double.parseDouble(p.getSugarBeforeFood()));
+                } catch (Exception e) { sugarBefore.add(0.0); }
+
+                try {
+                    sugarAfter.add(Double.parseDouble(p.getSugarAfterFood()));
+                } catch (Exception e) { sugarAfter.add(0.0); }
+
+                try {
+                    bpLower.add(Double.parseDouble(p.getBpLower()));
+                } catch (Exception e) { bpLower.add(0.0); }
+
+                try {
+                    bpHigher.add(Double.parseDouble(p.getBpHigher()));
+                } catch (Exception e) { bpHigher.add(0.0); }
+            }
+        }
+
+        model.addAttribute("dates", dates);
+        model.addAttribute("sugarBefore", sugarBefore);
+        model.addAttribute("sugarAfter", sugarAfter);
+        model.addAttribute("bpLower", bpLower);
+        model.addAttribute("bpHigher", bpHigher);
+
+        return "patient_history";
+    }
     // -------------------- PATIENT LOGOUT --------------------
     @GetMapping("/logout")
     public String logout(HttpSession session) {

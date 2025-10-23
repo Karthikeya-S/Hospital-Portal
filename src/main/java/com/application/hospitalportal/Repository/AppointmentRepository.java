@@ -13,5 +13,6 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
     List<Appointment> findByPatientAndStatus(Patient patient, String status);
     List<Appointment> findByPatient(Patient patient);
     List<Appointment> findByDoctor(Doctor doctor);
+    List<Appointment> findByPatientAndStatusIn(Patient patient, List<String> statuses);
     List<Appointment> findByDoctorAndDateAndTimeSlot(Doctor doctor, LocalDate date, LocalTime time);
 }
