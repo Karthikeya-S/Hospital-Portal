@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Registration</title>
+    <link rel="stylesheet" href="/css/styles.css"> <!-- optional CSS -->
+
+    <!-- Include Select2 CSS from CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    <!-- Optional: style the Select2 dropdown width -->
+    <style>
+        .select2-container {
+            width: 300px !important;
+        }
+    </style>
+</head>
+<body>
+<h1>Doctor Registration</h1>
+<form action="/doctor/register" method="post">
+    <label for="name">Full Name:</label><br>
+    <input type="text" id="name" name="name" required><br><br>
+
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email" required><br><br>
+
+    <label for="password">Password:</label><br>
+    <input type="password" id="password" name="password" required><br><br>
+
+    <label for="specialization">Specialization:</label><br>
+    <select id="specialization" name="specialization" required>
+        <option value="">-- Select Specialization --</option>
+        <option>Allergy & Immunology</option>
+        <option>Anesthesiology</option>
+        <option>Cardiology</option>
+        <option>Cardiothoracic Surgery</option>
+        <option>Critical Care Medicine</option>
+        <option>Dermatology</option>
+        <option>Emergency Medicine</option>
+        <option>Endocrinology</option>
+        <option>Family Medicine</option>
+        <option>Gastroenterology</option>
+        <option>Geriatrics</option>
+        <option>Hematology</option>
+        <option>Infectious Disease</option>
+        <option>Internal Medicine</option>
+        <option>Nephrology</option>
+        <option>Neurology</option>
+        <option>Neurosurgery</option>
+        <option>Obstetrics & Gynecology</option>
+        <option>Oncology</option>
+        <option>Ophthalmology</option>
+        <option>Orthopedic Surgery</option>
+        <option>Otolaryngology (ENT)</option>
+        <option>Pediatrics</option>
+        <option>Plastic Surgery</option>
+        <option>Pulmonology</option>
+        <option>Psychiatry</option>
+        <option>Radiology</option>
+        <option>Rheumatology</option>
+        <option>Urology</option>
+        <option>Vascular Surgery</option>
+        <option>Adolescent Medicine</option>
+        <option>Cardiovascular Surgery</option>
+        <option>Chiropractic</option>
+        <option>Clinical Pharmacology</option>
+        <option>Cosmetic Surgery</option>
+        <option>Dental Surgery</option>
+        <option>Endovascular Surgery</option>
+        <option>Forensic Medicine</option>
+        <option>Gastrointestinal Surgery</option>
+        <option>General Surgery</option>
+        <option>Gynecologic Oncology</option>
+        <option>Hand Surgery</option>
+        <option>Hepatology</option>
+        <option>Hospital Medicine</option>
+        <option>Hyperbaric Medicine</option>
+        <option>Immunology</option>
+        <option>Interventional Cardiology</option>
+        <option>Interventional Radiology</option>
+        <option>Maternal-Fetal Medicine</option>
+        <option>Medical Genetics</option>
+        <option>Neonatology</option>
+        <option>Neurocritical Care</option>
+        <option>Neurodevelopmental Disabilities</option>
+        <option>Neuroendocrinology</option>
+        <option>Neuroimmunology</option>
+        <option>Neuro-oncology</option>
+        <option>Neuropathology</option>
+        <option>Neuroradiology</option>
+        <option>Neuroscience</option>
+        <option>Nutrition & Dietetics</option>
+        <option>Obstetric Medicine</option>
+        <option>Occupational Medicine</option>
+        <option>Ophthalmic Surgery</option>
+        <option>Oral & Maxillofacial Surgery</option>
+        <option>Orthopedic Oncology</option>
+        <option>Orthopedic Trauma</option>
+        <option>Pain Medicine</option>
+        <option>Palliative Care</option>
+        <option>Pathology</option>
+        <option>Pediatric Cardiology</option>
+        <option>Pediatric Endocrinology</option>
+        <option>Pediatric Gastroenterology</option>
+        <option>Pediatric Hematology-Oncology</option>
+        <option>Pediatric Infectious Disease</option>
+        <option>Pediatric Nephrology</option>
+        <option>Pediatric Neurology</option>
+        <option>Pediatric Pulmonology</option>
+        <option>Pediatric Rheumatology</option>
+        <option>Pediatric Surgery</option>
+        <option>Perinatology</option>
+        <option>Physical Medicine & Rehabilitation</option>
+        <option>Podiatry</option>
+        <option>Preventive Medicine</option>
+        <option>Psychosomatic Medicine</option>
+        <option>Public Health</option>
+        <option>Radiation Oncology</option>
+        <option>Reproductive Endocrinology</option>
+        <option>Respiratory Medicine</option>
+        <option>Rheumatology & Immunology</option>
+        <option>Sleep Medicine</option>
+        <option>Spinal Surgery</option>
+        <option>Sports Medicine</option>
+        <option>Stem Cell Therapy</option>
+        <option>Thoracic Surgery</option>
+        <option>Tropical Medicine</option>
+        <option>Trauma Surgery</option>
+        <option>Transplant Surgery</option>
+        <option>Transplant Hepatology</option>
+        <option>Traumatology</option>
+        <option>Vascular & Endovascular Surgery</option>
+        <option>Wound Care</option>
+        <option>Addiction Medicine</option>
+        <option>Advanced Heart Failure & Transplant Cardiology</option>
+        <option>Behavioral Neurology</option>
+        <option>Clinical Neurophysiology</option>
+        <option>Developmental-Behavioral Pediatrics</option>
+        <option>Emergency Medical Services</option>
+        <option>Gynecology</option>
+        <option>Interventional Pulmonology</option>
+        <option>Lipidology</option>
+        <option>Neuro-oncology Surgery</option>
+        <option>Occupational & Environmental Medicine</option>
+        <option>Vascular & Interventional Radiology</option>
+        <option>Hyperacute Stroke Medicine</option>
+        <option>Medical Oncology</option>
+    </select><br><br>
+
+    <button type="submit">Register</button>
+</form>
+
+<br>
+<a href="/">Back to Home</a>
+
+<!-- Include jQuery and Select2 JS from CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+        $('#specialization').select2({
+            placeholder: "-- Select Specialization --",
+            allowClear: true
+        });
+    });
+</script>
+</body>
+</html>

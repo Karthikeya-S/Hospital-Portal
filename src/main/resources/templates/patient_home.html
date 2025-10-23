@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Patient Home</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<h2>Welcome, <span th:text="${patient.name}"></span></h2>
+<p>Age: <span th:text="${patient.age}"></span>, Gender: <span th:text="${patient.gender}"></span></p>
+<p>Height: <span th:text="${patient.height}"></span> cm, Weight: <span th:text="${patient.weight}"></span> kg</p>
+<p>BMI: <span th:text="${#numbers.formatDecimal(patient.weight / ((patient.height/100)*(patient.height/100)), 2, 2)}"></span></p>
+
+<a href="/patient/appointment/create"><button>Create Appointment</button></a>
+<a href="/patient/appointment/cancel"><button>Cancel Appointment</button></a>
+<a href="/patient/logout"><button>Logout</button></a>
+<h3>Completed Appointments</h3>
+<table>
+    <thead>
+    <tr>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Doctor</th>
+        <th>Prescription</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="appt : ${completedAppointments}">
+        <td th:text="${appt.date}"></td>
+        <td th:text="${appt.timeSlot}"></td>
+        <td th:text="${appt.doctor.name}"></td>
+        <td>
+            <a th:if="${#lists.size(appt.prescription) > 0}"
+               th:href="@{'/patient/prescription/view/' + ${appt.id}}">
+                View Prescription
+            </a>
+            <span th:if="${#lists.size(appt.prescription) == 0}">Not Ready</span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h3>Upcoming Appointments</h3>
+<table border="1">
+    <tr>
+        <th>Date</th><th>Time</th><th>Doctor</th><th>Status</th><th>Prescription</th>
+    </tr>
+    <tr th:each="appt : ${appointments}">
+        <td th:text="${appt.date}"></td>
+        <td th:text="${appt.timeSlot}"></td>
+        <td th:text="${appt.doctor.name}"></td>
+        <td th:text="${appt.status}"></td>
+        <td>
+            <span th:if="${appt.status != 'APPROVED'}">Not Ready</span>
+            <a th:if="${appt.status == 'APPROVED' and appt.prescription != null}"
+               th:href="@{'/patient/prescription/view/' + ${appt.id}}">
+                View
+            </a>
+        </td>
+
+    </tr>
+</table>
+</body>
+</html>

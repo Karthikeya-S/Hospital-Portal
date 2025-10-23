@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Fill Prescription</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        .add-btn { cursor: pointer; font-weight: bold; color: green; }
+        .remove-btn { cursor: pointer; font-weight: bold; color: red; }
+        input, select { width: 100%; }
+    </style>
+</head>
+<body>
+<h2>Prescription for <span th:text="${appointment.patient.name}"></span></h2>
+
+<form method="post" action="/doctor/prescription/save" id="prescriptionForm">
+    <input type="hidden" name="appointmentId" th:value="${appointment.id}">
+
+    <label>Sugar Level Before Food:</label>
+    <input name="sugarBeforeFood" required><br>
+
+    <label>Sugar Level After Food:</label>
+    <input name="sugarAfterFood" required><br>
+
+    <label>BP Lower:</label>
+    <input name="bpLower" required><br>
+
+    <label>BP Higher:</label>
+    <input name="bpHigher" required><br>
+
+    <h3>Tablets/Medicines</h3>
+    <table id="tabletsTable">
+        <thead>
+        <tr>
+            <th>Serial No.</th>
+            <th>Tablet/Medicine Name</th>
+            <th>Dosage (mg/mL)</th>
+            <th>Morning</th>
+            <th>Afternoon</th>
+            <th>Night</th>
+            <th>Total Days</th>
+            <th><span class="add-btn" onclick="addRow()">+</span></th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Rows will be added dynamically -->
+        </tbody>
+    </table>
+
+    <input type="hidden" name="tablets" id="tabletsJson">
+    <button type="submit" onclick="prepareTablets()">Save Prescription</button>
+</form>
+
+<script>
+    let serial = 1;
+
+    function addRow() {
+        const tbody = document.querySelector('#tabletsTable tbody');
+        const row = document.createElement('tr');
+
+        row.innerHTML = `
+            <td>${serial}</td>
+            <td><input type="text" required></td>
+            <td><input type="text" required></td>
+            <td>
+                <select>
+                    ${[0,1,2,3].map(n => `<option value="${n}">${n}</option>`).join('')}
+                </select>
+            </td>
+            <td>
+                <select>
+                    ${[0,1,2,3].map(n => `<option value="${n}">${n}</option>`).join('')}
+                </select>
+            </td>
+            <td>
+                <select>
+                    ${[0,1,2,3].map(n => `<option value="${n}">${n}</option>`).join('')}
+                </select>
+            </td>
+            <td><input type="number" min="1" required></td>
+            <td><span class="remove-btn" onclick="removeRow(this)">x</span></td>
+        `;
+        tbody.appendChild(row);
+        serial++;
+    }
+
+    function removeRow(el) {
+        el.closest('tr').remove();
+        // Reassign serial numbers
+        serial = 1;
+        document.querySelectorAll('#tabletsTable tbody tr').forEach((tr) => {
+            tr.children[0].innerText = serial++;
+        });
+    }
+
+    function prepareTablets() {
+        const rows = document.querySelectorAll('#tabletsTable tbody tr');
+        const tablets = [];
+        rows.forEach(row => {
+            tablets.push({
+                name: row.children[1].querySelector('input').value,
+                dosage: row.children[2].querySelector('input').value,
+                morning: parseInt(row.children[3].querySelector('select').value),
+                afternoon: parseInt(row.children[4].querySelector('select').value),
+                night: parseInt(row.children[5].querySelector('select').value),
+                totalDays: parseInt(row.children[6].querySelector('input').value)
+            });
+        });
+        document.getElementById('tabletsJson').value = JSON.stringify(tablets);
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Cancel Appointment</title></head>
+<body>
+<h2>Cancel Appointment</h2>
+<table border="1">
+    <tr><th>Date</th><th>Time</th><th>Doctor</th><th>Action</th></tr>
+    <tr th:each="a : ${appointments}">
+        <td th:text="${a.date}"></td>
+        <td th:text="${a.timeSlot}"></td>
+        <td th:text="${a.doctor.name}"></td>
+        <td><a th:href="@{'/patient/appointment/cancel/' + ${a.id}}">Cancel</a></td>
+    </tr>
+</table>
+</body>
+</html>

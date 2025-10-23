@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Appointment</title>
+    <link rel="stylesheet" href="/css/style.css">
+
+    <!-- Select2 CSS for searchable dropdown -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <style>
+        .select2-container { width: 300px !important; } /* shorter width */
+    </style>
+</head>
+<body>
+<h2>Create Appointment</h2>
+
+<form method="post" action="/patient/appointment/select">
+    <label>Specialization:</label><br>
+    <select id="specialization" name="specialization" required>
+        <option value="">-- Select Specialization --</option>
+        <option th:each="spec : ${specializations}" th:value="${spec}" th:text="${spec}"></option>
+    </select><br><br>
+
+    <label>Date:</label>
+    <input type="date" name="date" required><br><br>
+
+    <label>Time:</label>
+    <input type="time" name="time" required><br><br>
+
+    <button type="submit">Search Doctors</button>
+</form>
+
+<div th:if="${doctors}">
+    <h3>Available Doctors</h3>
+    <form method="post" action="/patient/appointment/save">
+        <input type="hidden" name="date" th:value="${date}">
+        <input type="hidden" name="time" th:value="${time}">
+        <label>Select Doctor:</label><br>
+        <select name="doctorId" required>
+            <option th:each="doc : ${doctors}" th:value="${doc.id}"
+                    th:text="${doc.name + ' (' + doc.specialization + ')'}">
+            </option>
+        </select><br><br>
+        <button type="submit">Book Appointment</button>
+    </form>
+</div>
+
+<!-- jQuery & Select2 JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+        $('#specialization').select2({
+            placeholder: "-- Select Specialization --",
+            allowClear: true
+        });
+    });
+</script>
+
+</body>
+</html>

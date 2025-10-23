@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<h2>Welcome Dr. <span th:text="${doctor.name}"></span> (<span th:text="${doctor.specialization}"></span>)</h2>
+<a href="/doctor/logout"><button>Logout</button></a>
+
+<h3>Pending Appointments</h3>
+<table border="1">
+    <tr><th>Patient</th><th>Date</th><th>Time</th><th>Actions</th></tr>
+    <tr th:each="a : ${pendingAppointments}">
+        <td th:text="${a.patient.name}"></td>
+        <td th:text="${a.date}"></td>
+        <td th:text="${a.timeSlot}"></td>
+        <td>
+            <a th:href="@{'/doctor/approve/' + ${a.id}}">Approve</a> |
+            <a th:href="@{'/doctor/reject/' + ${a.id}}">Reject</a>
+        </td>
+    </tr>
+</table>
+
+<h3>Approved Appointments</h3>
+<table border="1">
+    <tr><th>Patient</th><th>Date</th><th>Time</th><th>Prescription</th><th>Actions</th></tr>
+    <tr th:each="a : ${approvedAppointments}">
+        <td th:text="${a.patient.name}"></td>
+        <td th:text="${a.date}"></td>
+        <td th:text="${a.timeSlot}"></td>
+        <td><a th:href="@{'/doctor/prescription/' + ${a.id}}">Fill Prescription</a></td>
+        <td>
+            <!-- Cancel link added for approved appointments -->
+            <a th:href="@{'/doctor/cancel/' + ${a.id}}">Cancel</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

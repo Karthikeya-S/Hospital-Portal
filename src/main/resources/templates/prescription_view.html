@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>View Prescription</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+        }
+        h2 {
+            color: #333;
+        }
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #333;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+        .back-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        .back-btn:hover {
+            background-color: #0056b3;
+        }
+        .message {
+            color: red;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<h2>Prescription Details</h2>
+
+<div th:if="${prescription != null}">
+    <p><strong>Sugar Level Before Food:</strong> <span th:text="${prescription.sugarBeforeFood}"></span></p>
+    <p><strong>Sugar Level After Food:</strong> <span th:text="${prescription.sugarAfterFood}"></span></p>
+    <p><strong>BP:</strong> <span th:text="${prescription.bpLower}"></span> / <span th:text="${prescription.bpHigher}"></span></p>
+
+    <h3>Tablets</h3>
+    <table th:if="${tabletsList != null}" border="1">
+        <thead>
+        <tr>
+            <th>Serial No.</th>
+            <th>Medicine Name</th>
+            <th>Dosage (mg/mL)</th>
+            <th>Morning</th>
+            <th>Afternoon</th>
+            <th>Night</th>
+            <th>Total Days</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="tab, iterStat : ${tabletsList}">
+            <td th:text="${iterStat.index + 1}"></td>
+            <td th:text="${tab.name}"></td>
+            <td th:text="${tab.dosage}"></td>
+            <td th:text="${tab.morning}"></td>
+            <td th:text="${tab.afternoon}"></td>
+            <td th:text="${tab.night}"></td>
+            <td th:text="${tab.totalDays}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div th:if="${tabletsList == null}">
+        <p>No tablets added yet.</p>
+    </div>
+</div>
+
+<div th:if="${prescription == null}">
+    <p class="message" th:text="${message}">Prescription not ready yet!</p>
+</div>
+
+<a href="/patient/home" class="back-btn">Back</a>
+</body>
+</html>
